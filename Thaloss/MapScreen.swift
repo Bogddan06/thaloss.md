@@ -71,7 +71,7 @@ struct MapScreen: View {
           Text("\(vessels.count) " + store.t("dispozitive pe hartă", "vessels on map")).font(
             Brand.body(12, weight: .semibold))
           Spacer()
-          Text(MapsConfiguration.available ? "GOOGLE MAPS" : "APPLE MAPS · DEMO").font(
+          Text(MapsConfiguration.available ? "GOOGLE MAPS" : "APPLE MAPS").font(
             Brand.mono(8)
           ).foregroundStyle(Brand.muted)
         }

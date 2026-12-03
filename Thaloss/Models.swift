@@ -18,6 +18,13 @@ enum DeviceStatus: String, Codable, CaseIterable {
 }
 enum OperationMode: String, Codable, CaseIterable {
   case automatic, manual, standby
+  var romanianTitle: String {
+    switch self {
+    case .automatic: return "Automat"
+    case .manual: return "Manual"
+    case .standby: return "Repaus"
+    }
+  }
   @MainActor func title(_ s: DemoStore) -> String {
     switch self {
     case .automatic: return s.t("Automat", "Automatic")
@@ -116,7 +123,9 @@ enum AppTab: String, CaseIterable {
     ]
   }
   var selected: Vessel { devices.first { $0.id == selectedID } ?? devices[0] }
-  func t(_ ro: String, _ en: String) -> String { language == "en" ? en : ro }
+  func t(_ ro: String, _ en: String) -> String {
+    AppTranslations.text(romanian: ro, english: en, language: language)
+  }
   var activeCount: Int { devices.filter { $0.status == .active }.count }
   var averageBattery: Int {
     let connected = devices.filter { $0.status != .offline }
@@ -147,7 +156,7 @@ enum AppTab: String, CaseIterable {
     devices[i].lastActivity = Date()
     logs.insert(
       .init(
-        date: Date(), deviceID: id, ro: "Mod de operare schimbat: \(mode.title(self))",
+        date: Date(), deviceID: id, ro: "Mod de operare schimbat: \(mode.romanianTitle)",
         en: "Operating mode changed: \(mode.rawValue)"), at: 0)
     persist()
   }
@@ -174,7 +183,7 @@ enum AppTab: String, CaseIterable {
     tickCount = 0
     simulationRunning = true
     logs = [
-      .init(date: Date(), deviceID: "A123", ro: "Scenariu demo resetat", en: "Demo scenario reset")
+      .init(date: Date(), deviceID: "A123", ro: "Date locale resetate", en: "Local data reset")
     ]
     persist()
   }

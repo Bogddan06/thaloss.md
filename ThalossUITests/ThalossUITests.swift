@@ -26,6 +26,28 @@ final class ThalossUITests: XCTestCase {
     XCTAssertTrue(app.switches["simulationToggle"].exists)
     capture("05-settings")
   }
+  func testRussianAndGermanLanguageSelectionPersists() {
+    let app = XCUIApplication()
+    app.launchArguments = ["-thaloss.language", "ru"]
+    app.launch()
+    XCTAssertTrue(app.buttons["tab.settings"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.buttons["tab.settings"].label.contains("Настройки"))
+    app.buttons["tab.settings"].tap()
+    XCTAssertTrue(app.staticTexts["Язык приложения"].exists)
+    XCTAssertFalse(app.staticTexts["DEMO"].exists)
+    capture("06-settings-russian")
+    app.buttons["languagePicker"].tap()
+    app.buttons["Deutsch"].tap()
+    XCTAssertTrue(app.staticTexts["App-Sprache"].waitForExistence(timeout: 5))
+    capture("07-settings-german")
+    app.terminate()
+    app.launchArguments = []
+    app.launch()
+    XCTAssertTrue(app.buttons["tab.settings"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.buttons["tab.settings"].label.contains("Einstellungen"))
+    app.buttons["tab.settings"].tap()
+    XCTAssertTrue(app.staticTexts["App-Sprache"].exists)
+  }
   private func capture(_ name: String) {
     let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
     attachment.name = name

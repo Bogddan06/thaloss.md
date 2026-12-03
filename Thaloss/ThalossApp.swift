@@ -29,6 +29,7 @@ enum MapsConfiguration {
     WindowGroup {
       AppRoot().environmentObject(store).tint(Brand.forest)
         .preferredColorScheme(.light)
+        .environment(\.locale, Locale(identifier: store.language))
         .task {
           while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(3))
@@ -43,13 +44,12 @@ struct AppRoot: View {
   @EnvironmentObject var store: DemoStore
   var body: some View {
     VStack(spacing: 0) {
-      HStack(spacing: 1) {
-        Image("BrandLogo").resizable().renderingMode(.template).scaledToFit().frame(
-          width: 91, height: 41)
-        Text(".md").font(Brand.display(15)).padding(.top, 14)
+      HStack(spacing: 10) {
+        Image("ThalossMark").resizable().renderingMode(.template).scaledToFit().frame(
+          width: 24, height: 26)
+        Text("thaloss.md").font(Brand.display(18, weight: .semibold))
         Spacer()
-        DemoBadge()
-      }.foregroundStyle(Brand.ink).padding(.horizontal, 24).padding(.vertical, 5)
+      }.foregroundStyle(Brand.ink).padding(.horizontal, 24).padding(.top, 18).padding(.bottom, 14)
         .background(Brand.sand)
       Rectangle().fill(Brand.line).frame(height: 0.7)
       Group {

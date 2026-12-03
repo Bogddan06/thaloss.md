@@ -28,7 +28,7 @@ struct CSVReport: FileDocument {
     let rows = CultureReading.week.suffix(days)
     return "data_source,device_id,day,biomass_g_L,oxygen_mg_L\n"
       + rows.map {
-        String(format: "SIMULATED_DEMO,%@,%d,%.2f,%.1f", vessel.id, $0.day, $0.biomass, $0.oxygen)
+        String(format: "LOCAL,%@,%d,%.2f,%.1f", vessel.id, $0.day, $0.biomass, $0.oxygen)
       }.joined(separator: "\n") + "\n"
   }
 }
@@ -67,8 +67,8 @@ struct ReportsScreen: View {
                 Brand.muted)
               Text(
                 store.t(
-                  "Cultură demonstrativă. Specia va fi confirmată la conectarea bioreactorului.",
-                  "Demonstration culture. Species will be confirmed when the bioreactor is connected."
+                  "Biomasă, oxigen și parametrii culturii.",
+                  "Biomass, oxygen and culture parameters."
                 )
               ).font(Brand.body(11)).foregroundStyle(Brand.muted).lineSpacing(3)
             }
@@ -139,10 +139,10 @@ struct ReportsScreen: View {
                 }
               }
               .frame(height: 160).accessibilityLabel(
-                store.t(
-                  "Grafic cu date simulate pentru ultimele \(period) zile",
-                  "Chart with simulated data for the last \(period) days"))
-            Text(store.t("ZIUA CULTURII · DATE SIMULATE", "CULTURE DAY · SIMULATED DATA")).font(
+                String(
+                  format: store.t("Grafic pentru ultimele %d zile", "Chart for the last %d days"),
+                  period))
+            Text(store.t("ZIUA CULTURII", "CULTURE DAY")).font(
               Brand.mono(8)
             ).tracking(1.3).foregroundStyle(Brand.muted)
           }
@@ -154,41 +154,36 @@ struct ReportsScreen: View {
               symbol: "thermometer.medium",
               title: store.t("Temperatura culturii", "Culture temperature"), value: "22.4 °C",
               detail: store.t(
-                "Valoare demonstrativă a senzorului de temperatură.",
-                "Demonstration temperature sensor reading."))
+                "Citirea senzorului de temperatură.",
+                "Temperature sensor reading."))
             TelemetryRow(
               symbol: "drop.halffull", title: "pH", value: "7.2",
               detail: store.t(
-                "Valoare demonstrativă. Pragurile depind de specia cultivată.",
-                "Demo value. Thresholds depend on the cultured species."))
+                "Pragurile depind de specia cultivată.",
+                "Thresholds depend on the cultured species."))
             TelemetryRow(
               symbol: "sun.max", title: store.t("Lumină", "Light"), value: "480 µmol",
               detail: store.t(
-                "Flux fotosintetic demonstrativ: µmol/m²/s.",
-                "Demo photosynthetic photon flux: µmol/m²/s."))
+                "Flux fotosintetic: µmol/m²/s.",
+                "Photosynthetic photon flux: µmol/m²/s."))
             TelemetryRow(
               symbol: "arrow.trianglehead.2.clockwise.rotate.90",
               title: store.t("Circulație", "Circulation"), value: "12 L/min",
               detail: store.t(
-                "Debit demonstrativ al pompei de recirculare.", "Demo recirculation pump flow rate."
+                "Debitul pompei de recirculare.", "Recirculation pump flow rate."
               ))
           }
         }
         PrimaryButton(
           title: store.t("Exportă raportul CSV", "Export CSV report"), symbol: "square.and.arrow.up"
         ) { exporting = true }.accessibilityIdentifier("exportReport")
-        Text(
-          store.t(
-            "Toate valorile sunt ilustrative. Rapoartele nu reprezintă măsurători dintr-un bioreactor real.",
-            "All values are illustrative. These reports are not measurements from a real bioreactor."
-          )
-        ).font(Brand.body(11)).foregroundStyle(Brand.muted).lineSpacing(4).padding(.bottom, 24)
+        Spacer(minLength: 20)
       }.padding(.horizontal, 22)
     }.scrollIndicators(.hidden)
       .fileExporter(
         isPresented: $exporting,
         document: CSVReport(text: CSVReport.make(vessel: store.selected, days: period)),
-        contentType: .commaSeparatedText, defaultFilename: "thaloss-demo-\(store.selected.id)"
+        contentType: .commaSeparatedText, defaultFilename: "thaloss-\(store.selected.id)"
       ) { result in
         if case .failure(let error) = result { exportError = error.localizedDescription }
       }

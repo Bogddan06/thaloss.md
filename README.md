@@ -16,7 +16,7 @@ Capturi reale din simulatorul iOS:
 - **Flotă:** trei dispozitive demonstrative, căutare după nume / ID și filtre activ / popas / offline.
 - **Hartă:** poziții selectabile, traseu, straturi standard / satelit, zoom și recentrare.
 - **Rapoarte:** evoluția biomasei și a oxigenului, parametrii bioreactorului, perioade de 3 / 7 zile și export CSV prin aplicația Fișiere.
-- **Setări:** română / engleză, redenumirea dispozitivului, oprirea simulării, resetarea scenariului și informații despre aplicație.
+- **Setări:** română / engleză / rusă / germană, redenumirea dispozitivului, oprirea simulării, resetarea scenariului și informații despre aplicație.
 - Comenzile de pauză, reluare și schimbare a modului actualizează starea și jurnalul local. Dispozitivul offline nu acceptă comenzi.
 - Preferințele, numele și modurile dispozitivelor se păstrează între lansări.
 
@@ -67,7 +67,7 @@ xcodebuild -project Thaloss.xcodeproj -scheme Thaloss \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-Testele unitare acoperă comenzile și protecția dispozitivelor offline, persistența preferințelor, mișcarea simulată și marcarea datelor exportate. Testul de interfață verifică navigarea, pauză / reluare, filtrarea flotei, harta, rapoartele și setările.
+Testele unitare acoperă comenzile și protecția dispozitivelor offline, persistența preferințelor, mișcarea simulată și marcarea sursei locale în datele exportate. Testul de interfață verifică navigarea, pauză / reluare, filtrarea flotei, harta, rapoartele și setările.
 
 ```sh
 xcodebuild -project Thaloss.xcodeproj -scheme Thaloss \
@@ -77,7 +77,7 @@ xcodebuild -project Thaloss.xcodeproj -scheme Thaloss \
 
 Alege numele unui simulator instalat pe Mac-ul tău. Pe un runner CI este verificată compilarea pentru simulator.
 
-Verificat local cu Xcode 26.3 și simulator iPhone 17 Pro / iOS 26.3.1: **5 teste trecute, 0 eșecuri**. Capturile din acest repository provin din aceeași rulare de teste.
+Verificat local cu Xcode 26.3 și simulator iPhone 17 Pro / iOS 26.3.1: **6 teste trecute, 0 eșecuri**. Instalat și lansat și pe iPhone 17 Pro Max cu iOS 26.5. Testul de limbă verifică rusa, trecerea la germană și persistența după relansare. Capturile din acest repository provin din aceeași rulare de teste.
 
 ## Structură
 
@@ -86,6 +86,7 @@ Thaloss/
   ThalossApp.swift    — aplicație, navigare și configurare Maps
   Theme.swift         — culori, tipografie și componente comune
   Models.swift        — stare demo, dispozitive, comenzi și persistență
+  Localizations.swift — texte pentru română, engleză, rusă și germană
   Dashboard.swift     — monitorizare, flotă și jurnal
   MapScreen.swift     — Google Maps + fallback Apple Maps
   Reports.swift       — grafice și export CSV
@@ -99,7 +100,7 @@ ThalossUITests/      — test de interfață
 
 ## Identitate vizuală
 
-Surse: logo-urile, modelul CAD și design system-ul din proiectul local **thaloss-vscode 10**. Proiectele originale nu au fost modificate.
+Surse: logo-urile, modelul CAD și design system-ul din proiectul local **thaloss-vscode 10**. Proiectele originale nu au fost modificate. Simbolul aplicației este un **T geometric centrat**, conform reviziei cerute. Sursa vectorială este `Brand/thaloss-symbol.svg`, iar iconițele se pot regenera cu `swift scripts/generate_brand_assets.swift`.
 
 | Token | Culoare |
 |---|---|

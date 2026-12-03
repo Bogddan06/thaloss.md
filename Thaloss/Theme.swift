@@ -39,17 +39,6 @@ struct Eyebrow: View {
     }.foregroundStyle(light ? Brand.pale : Brand.forest)
   }
 }
-struct DemoBadge: View {
-  var body: some View {
-    HStack(spacing: 5) {
-      Circle().fill(Brand.amber).frame(width: 5, height: 5)
-      Text("DEMO").font(Brand.mono(9)).tracking(1.3)
-    }
-    .padding(.horizontal, 10).padding(.vertical, 7)
-    .background(Brand.sand2, in: Capsule()).foregroundStyle(Brand.forest)
-    .accessibilityLabel("Demo: simulated data")
-  }
-}
 struct StatusPill: View {
   @EnvironmentObject var store: DemoStore
   let status: DeviceStatus

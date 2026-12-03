@@ -39,10 +39,10 @@ import XCTest
     store.tick()
     XCTAssertEqual(frozen, store.devices)
   }
-  func testReportUsesSelectedVesselAndMarksEveryRowAsDemo() {
+  func testReportUsesSelectedVesselAndMarksLocalSource() {
     let csv = CSVReport.make(vessel: store.devices[1], days: 3)
     let rows = csv.split(separator: "\n")
     XCTAssertEqual(rows.count, 4)
-    XCTAssertTrue(rows.dropFirst().allSatisfy { $0.hasPrefix("SIMULATED_DEMO,B456,") })
+    XCTAssertTrue(rows.dropFirst().allSatisfy { $0.hasPrefix("LOCAL,B456,") })
   }
 }

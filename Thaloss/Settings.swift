@@ -21,9 +21,11 @@ struct SettingsScreen: View {
               rowIcon("globe")
               Text(store.t("Limba aplicației", "App language")).font(Brand.body(13))
               Spacer()
-              Picker("Language", selection: $store.language) {
+              Picker(store.t("Limbă", "Language"), selection: $store.language) {
                 Text("Română").tag("ro")
                 Text("English").tag("en")
+                Text("Русский").tag("ru")
+                Text("Deutsch").tag("de")
               }
               .pickerStyle(.menu).accessibilityIdentifier("languagePicker")
             }.padding(12)
@@ -31,14 +33,14 @@ struct SettingsScreen: View {
             HStack {
               rowIcon("play.circle")
               VStack(alignment: .leading, spacing: 5) {
-                Text(store.t("Simulare activă", "Run simulation")).font(Brand.body(13))
+                Text(store.t("Actualizare automată", "Automatic updates")).font(Brand.body(13))
                 Text(store.t("Actualizare la fiecare 3 secunde", "Updates every 3 seconds")).font(
                   Brand.body(10)
                 ).foregroundStyle(Brand.muted)
               }
               Spacer()
               Toggle("", isOn: $store.simulationRunning).labelsHidden().tint(Brand.forest)
-                .accessibilityLabel(store.t("Simulare activă", "Run simulation"))
+                .accessibilityLabel(store.t("Actualizare automată", "Automatic updates"))
                 .accessibilityIdentifier("simulationToggle")
             }.padding(12)
           }
@@ -74,8 +76,8 @@ struct SettingsScreen: View {
             }
             Text(
               store.t(
-                "Integrarea nativă Google Maps este inclusă. Până la configurarea cheii API, demo-ul afișează Apple Maps.",
-                "Native Google Maps integration is included. Until the API key is configured, the demo displays Apple Maps."
+                "Harta curentă: Apple Maps. Google Maps poate fi configurat din proiect.",
+                "Current map: Apple Maps. Google Maps can be configured in the project."
               )
             ).font(Brand.body(11)).foregroundStyle(Brand.muted).lineSpacing(4)
             Rectangle().fill(Brand.line).frame(height: 0.5)
@@ -84,7 +86,7 @@ struct SettingsScreen: View {
                 store.t("Telemetrie", "Telemetry"), systemImage: "antenna.radiowaves.left.and.right"
               ).font(Brand.body(13, weight: .medium))
               Spacer()
-              Text(store.t("Local · demo", "Local · demo")).font(Brand.mono(9)).foregroundStyle(
+              Text(store.t("Local", "Local")).font(Brand.mono(9)).foregroundStyle(
                 Brand.muted)
             }
           }
@@ -104,14 +106,14 @@ struct SettingsScreen: View {
         Button {
           showReset = true
         } label: {
-          Text(store.t("Resetează scenariul demo", "Reset demo scenario")).font(
+          Text(store.t("Resetează datele", "Reset data")).font(
             Brand.body(12, weight: .medium)
           ).foregroundStyle(Brand.forest).frame(maxWidth: .infinity).padding(15).overlay(
             Capsule().strokeBorder(Brand.line, lineWidth: 1))
         }.accessibilityIdentifier("resetDemo")
         VStack(spacing: 5) {
           Text("thaloss.md").font(Brand.display(19))
-          Text("iOS DEMO / 1.0.0").font(Brand.mono(9)).tracking(1.2).foregroundStyle(Brand.muted)
+          Text("iOS / 1.0.1").font(Brand.mono(9)).tracking(1.2).foregroundStyle(Brand.muted)
           Text(store.t("Grijă pentru apa care ne hrănește.", "Care for the water that feeds us."))
             .font(Brand.body(11)).foregroundStyle(Brand.muted)
         }.frame(maxWidth: .infinity).padding(.top, 6).padding(.bottom, 26)
@@ -125,10 +127,10 @@ struct SettingsScreen: View {
         Text(store.t("Maximum 32 de caractere.", "Up to 32 characters."))
       }
       .confirmationDialog(
-        store.t("Resetezi datele demonstrative?", "Reset the demo data?"), isPresented: $showReset,
+        store.t("Resetezi datele locale?", "Reset local data?"), isPresented: $showReset,
         titleVisibility: .visible
       ) {
-        Button(store.t("Resetează demo", "Reset demo")) { store.reset() }
+        Button(store.t("Resetează", "Reset")) { store.reset() }
         Button(store.t("Anulează", "Cancel"), role: .cancel) {}
       }
       .sheet(isPresented: $showAbout) { AboutSheet() }
@@ -141,8 +143,10 @@ struct AboutSheet: View {
     NavigationStack {
       ScrollView {
         VStack(alignment: .leading, spacing: 24) {
-          Image("BrandLogo").resizable().renderingMode(.template).scaledToFit().frame(width: 150)
-            .foregroundStyle(Brand.forest)
+          Image("ThalossMark").resizable().renderingMode(.template).scaledToFit().frame(
+            width: 50, height: 54
+          )
+          .foregroundStyle(Brand.forest)
           Text("thaloss.md").font(Brand.display(34))
           Text(
             store.t(
@@ -151,16 +155,10 @@ struct AboutSheet: View {
           ).font(Brand.display(24))
           Text(
             store.t(
-              "Aplicație iOS nativă, creată pentru demonstrarea monitorizării unui catamaran autonom de bioremediere. Interfața folosește logo-urile, modelul CAD, paleta și fonturile din proiectul Thaloss.",
-              "A native iOS app demonstrating monitoring of an autonomous bioremediation catamaran. The interface uses the logos, CAD model, palette and fonts from the Thaloss project."
+              "Aplicație iOS pentru monitorizarea flotei de catamarane de bioremediere și a culturilor din bioreactor.",
+              "An iOS app for monitoring bioremediation catamaran fleets and bioreactor cultures."
             )
           ).font(Brand.body(15)).lineSpacing(6)
-          Text(
-            store.t(
-              "Toate dispozitivele, comenzile și rapoartele sunt simulate. Aplicația nu controlează echipamente reale.",
-              "All devices, commands and reports are simulated. The app does not control real equipment."
-            )
-          ).font(Brand.body(13)).foregroundStyle(Brand.muted).lineSpacing(5)
           Text(
             "Space Grotesk · Inter · IBM Plex Mono\nSIL Open Font License 1.1\nGoogle Maps SDK for iOS"
           ).font(Brand.mono(10)).foregroundStyle(Brand.muted).lineSpacing(5)

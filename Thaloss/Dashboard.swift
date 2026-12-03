@@ -37,7 +37,7 @@ struct DashboardScreen: View {
               symbol: "waveform.path.ecg", title: store.t("Stare dispozitiv", "Device state"),
               value: vessel.status.title(store),
               detail: store.t(
-                "Date simulate pentru demonstrație.", "Simulated data for this demo."),
+                "Starea operațională a dispozitivului.", "Device operating state."),
               color: vessel.status.color)
             TelemetryRow(
               symbol: "arrow.triangle.2.circlepath",
@@ -45,8 +45,8 @@ struct DashboardScreen: View {
               value: vessel.status == .active
                 ? store.t("În lucru", "Working") : vessel.status.title(store),
               detail: store.t(
-                "Ciclu demonstrativ de bioremediere și monitorizare.",
-                "Demonstration bioremediation and monitoring cycle."))
+                "Ciclu de bioremediere și monitorizare.",
+                "Bioremediation and monitoring cycle."))
             TelemetryRow(
               symbol: "clock", title: store.t("Ultima activitate", "Last activity"),
               value: vessel.lastActivity.formatted(date: .omitted, time: .shortened),
@@ -55,21 +55,21 @@ struct DashboardScreen: View {
               symbol: "battery.75percent", title: store.t("Nivel baterie", "Battery level"),
               value: "\(vessel.battery)%",
               detail: store.t(
-                "Valoare demo. Alimentare solară + baterie.", "Demo value. Solar power + battery."))
+                "Alimentare solară + baterie.", "Solar power + battery."))
             TelemetryRow(
               symbol: vessel.status == .offline ? "wifi.slash" : "wifi",
               title: store.t("Conexiune", "Connection"),
               value: vessel.status == .offline
-                ? "Offline" : store.t("Online · demo", "Online · demo"),
+                ? store.t("Deconectat", "Offline") : store.t("Online", "Online"),
               detail: store.t(
-                "Telemetria este simulată local, fără hardware conectat.",
-                "Telemetry is simulated locally; no hardware is connected."))
+                "Canal de telemetrie al dispozitivului.",
+                "Device telemetry channel."))
             TelemetryRow(
               symbol: "speedometer", title: store.t("Viteză curentă", "Current speed"),
               value: String(format: "%.1f km/h", vessel.speed),
               detail: store.t(
-                "Viteza se modifică în scenariul demo când dispozitivul este activ.",
-                "Speed changes in the demo while the vessel is active."))
+                "Viteza de deplasare a dispozitivului activ.",
+                "Travel speed of the active vessel."))
             TelemetryRow(
               symbol: "checkmark.shield", title: store.t("Stare sistem", "System health"),
               value: vessel.status == .offline
@@ -77,8 +77,8 @@ struct DashboardScreen: View {
               detail: vessel.status == .offline
                 ? store.t("Fără date recente de la dispozitiv.", "No recent device data.")
                 : store.t(
-                  "GPS · propulsie · senzori · bioreactor: toate sistemele funcționale în demo.",
-                  "GPS · propulsion · sensors · bioreactor: all systems operational in demo."))
+                  "GPS · propulsie · senzori · bioreactor: toate sistemele funcționale.",
+                  "GPS · propulsion · sensors · bioreactor: all systems operational."))
             HStack {
               rowIcon("slider.horizontal.3")
               Text(store.t("Mod de operare", "Operating mode")).font(Brand.body(12))
@@ -103,11 +103,7 @@ struct DashboardScreen: View {
           title: store.t("Vezi jurnalul de activitate", "View activity log"),
           symbol: "clock.arrow.circlepath"
         ) { showActivity = true }
-        Text(
-          store.t(
-            "DATE DEMONSTRATIVE · FĂRĂ HARDWARE CONECTAT", "SIMULATED DATA · NO HARDWARE CONNECTED")
-        ).font(Brand.mono(8)).tracking(1).foregroundStyle(Brand.muted).frame(maxWidth: .infinity)
-          .padding(.bottom, 20)
+        Spacer(minLength: 20)
       }.padding(.horizontal, 22)
     }.scrollIndicators(.hidden)
       .sheet(isPresented: $showActivity) { ActivitySheet() }
@@ -256,11 +252,7 @@ struct FleetScreen: View {
           .buttonStyle(.plain).accessibilityIdentifier("vessel.\(vessel.id)")
         }
         if filtered.isEmpty { ContentUnavailableView.search(text: query) }
-        Text(
-          store.t(
-            "Poziții și telemetrie simulate pentru demo.",
-            "Positions and telemetry are simulated for this demo.")
-        ).font(Brand.body(11)).foregroundStyle(Brand.muted).padding(.bottom, 24)
+        Spacer(minLength: 20)
       }.padding(.horizontal, 22)
     }.scrollIndicators(.hidden)
   }
@@ -295,6 +287,7 @@ struct VesselCard: View {
   }
 }
 struct SearchField: View {
+  @EnvironmentObject var store: DemoStore
   @Binding var query: String
   var prompt: String
   var body: some View {
@@ -307,7 +300,7 @@ struct SearchField: View {
           query = ""
         } label: {
           Image(systemName: "xmark.circle.fill").foregroundStyle(Brand.muted)
-        }.accessibilityLabel("Clear search")
+        }.accessibilityLabel(store.t("Șterge căutarea", "Clear search"))
       }
     }.padding(14).background(Brand.paper, in: RoundedRectangle(cornerRadius: 13)).overlay(
       RoundedRectangle(cornerRadius: 13).strokeBorder(Brand.line, lineWidth: 1))
@@ -345,7 +338,7 @@ struct ActivitySheet: View {
       List {
         Section {
           Text(
-            store.t("Jurnal local al scenariului demonstrativ.", "Local log of the demo scenario.")
+            store.t("Jurnalul de activitate al flotei.", "Fleet activity log.")
           ).font(Brand.body(13)).foregroundStyle(Brand.muted)
         }
         ForEach(store.logs) { entry in
