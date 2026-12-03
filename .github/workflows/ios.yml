@@ -1,0 +1,21 @@
+name: iOS build
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Resolve Google Maps SDK
+        run: xcodebuild -resolvePackageDependencies -project Thaloss.xcodeproj -scheme Thaloss
+      - name: Build native iOS demo
+        run: >-
+          xcodebuild -project Thaloss.xcodeproj -scheme Thaloss
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO build

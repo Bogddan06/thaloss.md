@@ -1,0 +1,523 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2612056A1CB365535549495E /* ThalossUITests/ThalossUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84465FC1574219BE2644FF9A /* ThalossUITests/ThalossUITests.swift */; };
+		35E8DA46BAFEFDCEF5CE4850 /* Thaloss/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 49BF91F4E1EA7D68F0E89A1E /* Thaloss/Assets.xcassets */; };
+		67A42BDB851EDF68BCAAF5B1 /* Thaloss/Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EC47E3F645F55D29002EC19 /* Thaloss/Settings.swift */; };
+		6D48E46FA75F57F53F86ACDE /* Thaloss/MapScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D907A86BCFC9034C77185BB9 /* Thaloss/MapScreen.swift */; };
+		76C292B2AB5587E38EAE593D /* Thaloss/Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA6CF9DE5626D1662607AB9 /* Thaloss/Theme.swift */; };
+		7A17290BAAF3040342BD41FC /* Thaloss/Reports.swift in Sources */ = {isa = PBXBuildFile; fileRef = A422E9E2C3FFEEBD7252B389 /* Thaloss/Reports.swift */; };
+		9642FDEAE4B32139407A3273 /* Thaloss/Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46B24F44FC27AFABF31D576 /* Thaloss/Models.swift */; };
+		96A0CFA4449D2A4F533372FB /* ThalossTests/ThalossTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B3E2AEBF2A48EC9F8DF3D8 /* ThalossTests/ThalossTests.swift */; };
+		BE98C9F4AA806AB73B3E1871 /* Thaloss/Fonts/SpaceGrotesk.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B4D13180447EFE3A8427841B /* Thaloss/Fonts/SpaceGrotesk.ttf */; };
+		C692D9695CC3F64F9D92AE15 /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = 2A7D940C745D2D9FFD9D5C8B /* GoogleMaps */; };
+		C7758BD79DEFCE8C0DB04BC2 /* Thaloss/Fonts/IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7528E9152A5B8C14B8883374 /* Thaloss/Fonts/IBMPlexMono-Regular.ttf */; };
+		E2BF89106D4897F58652476D /* Thaloss/Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7097D16B29902FABD0A66DD9 /* Thaloss/Dashboard.swift */; };
+		E5CA8DE352BF1C9878CAFFC5 /* Thaloss/Fonts/Inter.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F5D8C129E4D685B71702B21E /* Thaloss/Fonts/Inter.ttf */; };
+		F712B1F614135C06A2C1EB76 /* Thaloss/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 458094350F9293053AED54B7 /* Thaloss/PrivacyInfo.xcprivacy */; };
+		FC2762E0C53C3B1BD02E4A55 /* Thaloss/ThalossApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6487A205EFC54846A9C5D81 /* Thaloss/ThalossApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		152C484A3B7405828C47B94B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6F4DA8D93E88A08220E03B7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A5CBE1CB5CCBC42DD0A5AA36;
+			remoteInfo = Thaloss;
+		};
+		ACECF53D71149B5C3D878BDC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6F4DA8D93E88A08220E03B7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A5CBE1CB5CCBC42DD0A5AA36;
+			remoteInfo = Thaloss;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		09C5F8499CC8FB34C6EFF524 /* Thaloss/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Thaloss/Info.plist; sourceTree = "<group>"; };
+		458094350F9293053AED54B7 /* Thaloss/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = Thaloss/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		49BF91F4E1EA7D68F0E89A1E /* Thaloss/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Thaloss/Assets.xcassets; sourceTree = "<group>"; };
+		50778595AA221B068518C8A3 /* Config/Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
+		5AA6CF9DE5626D1662607AB9 /* Thaloss/Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Thaloss/Theme.swift; sourceTree = "<group>"; };
+		5E2972B2A127933AE215BC65 /* ThalossUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = ThalossUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		68CAB9FB88DB571E40FD2E35 /* Thaloss.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Thaloss.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7097D16B29902FABD0A66DD9 /* Thaloss/Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Thaloss/Dashboard.swift; sourceTree = "<group>"; };
+		7528E9152A5B8C14B8883374 /* Thaloss/Fonts/IBMPlexMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Thaloss/Fonts/IBMPlexMono-Regular.ttf"; sourceTree = "<group>"; };
+		7C03A751D7243DFD2B2ED519 /* ThalossTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = ThalossTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7EC47E3F645F55D29002EC19 /* Thaloss/Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Thaloss/Settings.swift; sourceTree = "<group>"; };
+		84465FC1574219BE2644FF9A /* ThalossUITests/ThalossUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThalossUITests/ThalossUITests.swift; sourceTree = "<group>"; };
+		A3B3E2AEBF2A48EC9F8DF3D8 /* ThalossTests/ThalossTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThalossTests/ThalossTests.swift; sourceTree = "<group>"; };
+		A422E9E2C3FFEEBD7252B389 /* Thaloss/Reports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Thaloss/Reports.swift; sourceTree = "<group>"; };
+		B4D13180447EFE3A8427841B /* Thaloss/Fonts/SpaceGrotesk.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Thaloss/Fonts/SpaceGrotesk.ttf; sourceTree = "<group>"; };
+		C6487A205EFC54846A9C5D81 /* Thaloss/ThalossApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Thaloss/ThalossApp.swift; sourceTree = "<group>"; };
+		D907A86BCFC9034C77185BB9 /* Thaloss/MapScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Thaloss/MapScreen.swift; sourceTree = "<group>"; };
+		F46B24F44FC27AFABF31D576 /* Thaloss/Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Thaloss/Models.swift; sourceTree = "<group>"; };
+		F5D8C129E4D685B71702B21E /* Thaloss/Fonts/Inter.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Thaloss/Fonts/Inter.ttf; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0E1B48B87FA1FF0632B2B089 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C692D9695CC3F64F9D92AE15 /* GoogleMaps in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E40C99BF5A7EFFBD131582DB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ECE6A2D587036F093D0B1D59 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		62BCE9422FF2D14F69AB80A1 = {
+			isa = PBXGroup;
+			children = (
+				D907A86BCFC9034C77185BB9 /* Thaloss/MapScreen.swift */,
+				7097D16B29902FABD0A66DD9 /* Thaloss/Dashboard.swift */,
+				F46B24F44FC27AFABF31D576 /* Thaloss/Models.swift */,
+				7EC47E3F645F55D29002EC19 /* Thaloss/Settings.swift */,
+				C6487A205EFC54846A9C5D81 /* Thaloss/ThalossApp.swift */,
+				5AA6CF9DE5626D1662607AB9 /* Thaloss/Theme.swift */,
+				A422E9E2C3FFEEBD7252B389 /* Thaloss/Reports.swift */,
+				A3B3E2AEBF2A48EC9F8DF3D8 /* ThalossTests/ThalossTests.swift */,
+				84465FC1574219BE2644FF9A /* ThalossUITests/ThalossUITests.swift */,
+				49BF91F4E1EA7D68F0E89A1E /* Thaloss/Assets.xcassets */,
+				458094350F9293053AED54B7 /* Thaloss/PrivacyInfo.xcprivacy */,
+				7528E9152A5B8C14B8883374 /* Thaloss/Fonts/IBMPlexMono-Regular.ttf */,
+				B4D13180447EFE3A8427841B /* Thaloss/Fonts/SpaceGrotesk.ttf */,
+				F5D8C129E4D685B71702B21E /* Thaloss/Fonts/Inter.ttf */,
+				09C5F8499CC8FB34C6EFF524 /* Thaloss/Info.plist */,
+				50778595AA221B068518C8A3 /* Config/Base.xcconfig */,
+				FE0A091FDBFB3E9C31B7A1BD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FE0A091FDBFB3E9C31B7A1BD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				68CAB9FB88DB571E40FD2E35 /* Thaloss.app */,
+				7C03A751D7243DFD2B2ED519 /* ThalossTests.xctest */,
+				5E2972B2A127933AE215BC65 /* ThalossUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1CA8FB7A0416A34730E15BAD /* ThalossTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 75872635BF827D117130EF91 /* Build configuration list for PBXNativeTarget "ThalossTests" */;
+			buildPhases = (
+				A48B837B3A1E949882948359 /* Sources */,
+				ECE6A2D587036F093D0B1D59 /* Frameworks */,
+				7F916A0D20B31A6105452A96 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1265070C42EAB512755B96F /* PBXTargetDependency */,
+			);
+			name = ThalossTests;
+			productName = ThalossTests;
+			productReference = 7C03A751D7243DFD2B2ED519 /* ThalossTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		52452D4A3AF7D35749876A65 /* ThalossUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12DACB87708838E6D1796CF5 /* Build configuration list for PBXNativeTarget "ThalossUITests" */;
+			buildPhases = (
+				F1D38A2E53F050E3436F9F47 /* Sources */,
+				E40C99BF5A7EFFBD131582DB /* Frameworks */,
+				2C3F1D8435838DCFCC4BFD43 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DE7916D733E7264ED1610058 /* PBXTargetDependency */,
+			);
+			name = ThalossUITests;
+			productName = ThalossUITests;
+			productReference = 5E2972B2A127933AE215BC65 /* ThalossUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A5CBE1CB5CCBC42DD0A5AA36 /* Thaloss */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8FE4F1A766CD2F593B41262C /* Build configuration list for PBXNativeTarget "Thaloss" */;
+			buildPhases = (
+				25311C5E3FD7209CD557A72E /* Sources */,
+				0E1B48B87FA1FF0632B2B089 /* Frameworks */,
+				BE527FD2EFA27F5078D6C694 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Thaloss;
+			packageProductDependencies = (
+				2A7D940C745D2D9FFD9D5C8B /* GoogleMaps */,
+			);
+			productName = Thaloss;
+			productReference = 68CAB9FB88DB571E40FD2E35 /* Thaloss.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F6F4DA8D93E88A08220E03B7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					1CA8FB7A0416A34730E15BAD = {
+						TestTargetID = A5CBE1CB5CCBC42DD0A5AA36;
+					};
+					52452D4A3AF7D35749876A65 = {
+						TestTargetID = A5CBE1CB5CCBC42DD0A5AA36;
+					};
+					A5CBE1CB5CCBC42DD0A5AA36 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+				};
+			};
+			buildConfigurationList = BEE9959A6BB2FF900BA78F29 /* Build configuration list for PBXProject "Thaloss" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ro,
+				Base,
+			);
+			mainGroup = 62BCE9422FF2D14F69AB80A1;
+			packageReferences = (
+				D7B78C3FC6470157698EB9D5 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
+			);
+			productRefGroup = FE0A091FDBFB3E9C31B7A1BD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A5CBE1CB5CCBC42DD0A5AA36 /* Thaloss */,
+				1CA8FB7A0416A34730E15BAD /* ThalossTests */,
+				52452D4A3AF7D35749876A65 /* ThalossUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2C3F1D8435838DCFCC4BFD43 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7F916A0D20B31A6105452A96 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE527FD2EFA27F5078D6C694 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35E8DA46BAFEFDCEF5CE4850 /* Thaloss/Assets.xcassets in Resources */,
+				F712B1F614135C06A2C1EB76 /* Thaloss/PrivacyInfo.xcprivacy in Resources */,
+				C7758BD79DEFCE8C0DB04BC2 /* Thaloss/Fonts/IBMPlexMono-Regular.ttf in Resources */,
+				BE98C9F4AA806AB73B3E1871 /* Thaloss/Fonts/SpaceGrotesk.ttf in Resources */,
+				E5CA8DE352BF1C9878CAFFC5 /* Thaloss/Fonts/Inter.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		25311C5E3FD7209CD557A72E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D48E46FA75F57F53F86ACDE /* Thaloss/MapScreen.swift in Sources */,
+				E2BF89106D4897F58652476D /* Thaloss/Dashboard.swift in Sources */,
+				9642FDEAE4B32139407A3273 /* Thaloss/Models.swift in Sources */,
+				67A42BDB851EDF68BCAAF5B1 /* Thaloss/Settings.swift in Sources */,
+				FC2762E0C53C3B1BD02E4A55 /* Thaloss/ThalossApp.swift in Sources */,
+				76C292B2AB5587E38EAE593D /* Thaloss/Theme.swift in Sources */,
+				7A17290BAAF3040342BD41FC /* Thaloss/Reports.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A48B837B3A1E949882948359 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96A0CFA4449D2A4F533372FB /* ThalossTests/ThalossTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1D38A2E53F050E3436F9F47 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2612056A1CB365535549495E /* ThalossUITests/ThalossUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1265070C42EAB512755B96F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A5CBE1CB5CCBC42DD0A5AA36 /* Thaloss */;
+			targetProxy = 152C484A3B7405828C47B94B /* PBXContainerItemProxy */;
+		};
+		DE7916D733E7264ED1610058 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A5CBE1CB5CCBC42DD0A5AA36 /* Thaloss */;
+			targetProxy = ACECF53D71149B5C3D878BDC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1D8C0C6B1D22EA8C7669B263 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		311BA3D195BF064E3BEC0BC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 50778595AA221B068518C8A3 /* Config/Base.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = md.thaloss.demo.ThalossTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Thaloss.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Thaloss";
+			};
+			name = Release;
+		};
+		4067C929368DFCB7C4B8AB8F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 50778595AA221B068518C8A3 /* Config/Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Thaloss/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = md.thaloss.demo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8B1C2E4E03C397B8F84DC0C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 50778595AA221B068518C8A3 /* Config/Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = md.thaloss.demo.ThalossUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Thaloss;
+			};
+			name = Debug;
+		};
+		A68B94A87ED3F66D86054B36 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 50778595AA221B068518C8A3 /* Config/Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Thaloss/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = md.thaloss.demo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A79E6DFE24B8E58ACE73643A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 50778595AA221B068518C8A3 /* Config/Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = md.thaloss.demo.ThalossUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Thaloss;
+			};
+			name = Release;
+		};
+		A8C1795C52DC44BA3B9A268E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 50778595AA221B068518C8A3 /* Config/Base.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = md.thaloss.demo.ThalossTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Thaloss.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Thaloss";
+			};
+			name = Debug;
+		};
+		BFD315016DE16320F7E2120C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12DACB87708838E6D1796CF5 /* Build configuration list for PBXNativeTarget "ThalossUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B1C2E4E03C397B8F84DC0C3 /* Debug */,
+				A79E6DFE24B8E58ACE73643A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		75872635BF827D117130EF91 /* Build configuration list for PBXNativeTarget "ThalossTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8C1795C52DC44BA3B9A268E /* Debug */,
+				311BA3D195BF064E3BEC0BC1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8FE4F1A766CD2F593B41262C /* Build configuration list for PBXNativeTarget "Thaloss" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4067C929368DFCB7C4B8AB8F /* Debug */,
+				A68B94A87ED3F66D86054B36 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BEE9959A6BB2FF900BA78F29 /* Build configuration list for PBXProject "Thaloss" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BFD315016DE16320F7E2120C /* Debug */,
+				1D8C0C6B1D22EA8C7669B263 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D7B78C3FC6470157698EB9D5 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-maps-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 11.4.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2A7D940C745D2D9FFD9D5C8B /* GoogleMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D7B78C3FC6470157698EB9D5 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */;
+			productName = GoogleMaps;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F6F4DA8D93E88A08220E03B7 /* Project object */;
+}
